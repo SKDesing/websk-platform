@@ -1,0 +1,168 @@
+/* WEBSK Design System - Mandatory Implementation */
+:root {
+  /* COULEURS PRIMAIRES */
+  --primary: #009cde;
+  --primary-hover: #007bb5;
+  --primary-dark: #006699;
+  
+  /* COULEURS SECONDAIRES */
+  --secondary: #ff6b35;
+  --secondary-hover: #e55a2b;
+  
+  /* COULEURS SYSTÈME */
+  --success: #00c896;
+  --warning: #ffc107;
+  --error: #dc3545;
+  --info: #17a2b8;
+  
+  /* ESPACEMENTS OBLIGATOIRES */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  
+  /* SVG DIMENSIONS */
+  --svg-default: 48px;
+  --svg-small: 32px;
+  --svg-large: 64px;
+  
+  /* BREAKPOINTS */
+  --breakpoint-sm: 320px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  
+  /* TRANSITIONS */
+  --transition-fast: 200ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 400ms ease-in-out;
+}
+
+/* RÈGLES TYPOGRAPHIQUES OBLIGATOIRES */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter Tight', sans-serif;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* SYSTÈME DE GRILLE UNIVERSEL */
+.grid-layout {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  max-width: var(--breakpoint-xl);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .grid-layout {
+    gap: var(--space-lg);
+    padding: 0 var(--space-lg);
+  }
+}
+
+/* SVG WRAPPER OBLIGATOIRE */
+.svg-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  width: var(--svg-default);
+  height: var(--svg-default);
+}
+
+.svg-container svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* BOUTONS INTERACTIFS OBLIGATOIRES */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 156, 222, 0.3);
+}
+
+.btn-primary:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ACCESSIBILITÉ OBLIGATOIRE */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* FOCUS VISIBLE OBLIGATOIRE */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ANIMATIONS OBLIGATOIRES */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-normal) ease-out;
+}
+
+/* CONTRASTE MINIMUM 4.5:1 */
+.text-contrast-high {
+  color: #1a1a1a;
+}
+
+.text-contrast-medium {
+  color: #4a4a4a;
+}
+
+/* RESPONSIVE OBLIGATOIRE */
+@media (max-width: 767px) {
+  .grid-layout {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-sm);
+  }
+  
+  .svg-container {
+    width: var(--svg-small);
+    height: var(--svg-small);
+  }
+}

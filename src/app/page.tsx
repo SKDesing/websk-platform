@@ -1,4 +1,8 @@
+'use client';
+
+import React from 'react';
 import { Header, Footer } from '@/components';
+import GalleryGrid from '../features/gallery/GalleryGrid';
 import Link from 'next/link';
 import { 
   SparklesIcon, 
@@ -7,6 +11,47 @@ import {
   SwatchIcon,
   ArrowRightIcon
 } from '@heroicons/react/24/outline';
+import type { GalleryItem } from '@/types/gallery';
+
+// Mock data pour la gallery - Fixed values to prevent hydration mismatch
+const mockGalleryItems: GalleryItem[] = Array.from({ length: 12 }).map((_, i) => ({
+  id: `project-${i}`,
+  thumbnail: `https://picsum.photos/400/600?random=${i + 50}`,
+  title: [
+    'AURA OSINT Intelligence Platform',
+    'E-commerce React Dashboard',
+    'Mobile Banking App UI/UX',
+    'AI-Powered Analytics Tool',
+    'Blockchain Wallet Interface',
+    'Social Media Management Platform',
+    'Real Estate CRM System',
+    'Healthcare Management App',
+    'Educational Learning Platform',
+    'Fintech Trading Interface',
+    'IoT Device Control Panel',
+    'Cybersecurity Monitoring Tool'
+  ][i],
+  views: [3417, 2856, 4571, 1923, 3845, 2134, 4892, 3267, 1789, 4156, 2943, 3678][i],
+  likes: [234, 189, 456, 123, 345, 167, 523, 298, 145, 387, 267, 412][i],
+  author: {
+    name: 'WEBSK Team',
+    avatar: '/favicon.ico'
+  },
+  tags: [
+    ['React', 'TypeScript', 'OSINT'],
+    ['Next.js', 'E-commerce', 'Stripe'],
+    ['React Native', 'UI/UX', 'Banking'],
+    ['Python', 'AI', 'Machine Learning'],
+    ['Web3', 'Blockchain', 'Crypto'],
+    ['Social Media', 'Analytics', 'API'],
+    ['CRM', 'Real Estate', 'Dashboard'],
+    ['Healthcare', 'Mobile', 'Security'],
+    ['Education', 'LMS', 'Interactive'],
+    ['Fintech', 'Trading', 'Charts'],
+    ['IoT', 'Hardware', 'Control'],
+    ['Security', 'Monitoring', 'Alerts']
+  ][i]
+}));
 
 const categories = [
   {
@@ -46,14 +91,17 @@ const categories = [
 
 
 export default function Home() {
+  const handleLoadMore = () => {
+    console.log('Loading more projects...');
+  };
   return (
     <div className="min-h-screen bg-white">
       <Header />
 
       <main>
         {/* Hero Section */}
-        <section className="gradient-hero py-16 lg:py-24">
-          <div className="container text-center">
+        <section className="gradient-hero min-h-screen flex items-center justify-center">
+          <div className="container text-center px-4">
             <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 text-balance">
               Millions de ressources graphiques
               <span className="block text-websk-blue">à portée de clic</span>
@@ -140,54 +188,26 @@ export default function Home() {
 
 
 
-        {/* Trending Assets */}
+        {/* Gallery Projets - Style Freepik */}
         <section className="py-16 bg-white">
-          <div className="container">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                Nos Réalisations
-              </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                Découvrez quelques-uns de nos projets récents
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 bg-websk-blue rounded-lg mb-4"></div>
-                <h3 className="font-semibold text-gray-900 mb-2">E-commerce Platform</h3>
-                <p className="text-gray-600 text-sm mb-4">Plateforme complète avec paiements intégrés</p>
-                <span className="text-websk-blue font-medium text-sm">React • Next.js</span>
-              </div>
-              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 bg-websk-green rounded-lg mb-4"></div>
-                <h3 className="font-semibold text-gray-900 mb-2">Mobile App</h3>
-                <p className="text-gray-600 text-sm mb-4">Application mobile cross-platform</p>
-                <span className="text-websk-green font-medium text-sm">React Native</span>
-              </div>
-              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 bg-websk-orange rounded-lg mb-4"></div>
-                <h3 className="font-semibold text-gray-900 mb-2">Marketing Campaign</h3>
-                <p className="text-gray-600 text-sm mb-4">Stratégie digitale complète</p>
-                <span className="text-websk-orange font-medium text-sm">SEO • Social Media</span>
-              </div>
-            </div>
-
-            <div className="text-center mt-12">
-              <Link
-                href="/services"
-                className="btn btn-primary text-lg px-8 py-3"
-              >
-                Voir nos services
-                <ArrowRightIcon className="h-5 w-5 ml-2" />
-              </Link>
-            </div>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Nos Réalisations
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Découvrez notre portfolio de projets innovants
+            </p>
           </div>
+          
+          <GalleryGrid 
+            items={mockGalleryItems} 
+            onLoadMore={handleLoadMore}
+          />
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 bg-gradient-to-r from-websk-blue to-websk-blue-dark">
-          <div className="container text-center text-white">
+        <section className="min-h-[60vh] flex items-center justify-center bg-gradient-to-r from-websk-blue to-websk-blue-dark">
+          <div className="container text-center text-white px-4">
             <h2 className="text-3xl font-bold mb-4">
               Prêt à créer quelque chose d'incroyable ?
             </h2>
@@ -197,13 +217,13 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/auth/register"
-                className="btn bg-white text-websk-blue hover:bg-gray-100 text-lg px-8 py-3"
+                className="bg-white text-websk-blue hover:bg-gray-100 text-lg px-8 py-3 rounded-lg font-semibold transition-all hover:scale-105"
               >
                 Commencer gratuitement
               </Link>
               <Link
                 href="/pricing"
-                className="btn border-2 border-white text-white hover:bg-white hover:text-websk-blue text-lg px-8 py-3"
+                className="border-2 border-white text-white hover:bg-white hover:text-websk-blue text-lg px-8 py-3 rounded-lg font-semibold transition-all hover:scale-105"
               >
                 Voir les tarifs Premium
               </Link>

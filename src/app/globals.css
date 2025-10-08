@@ -3,6 +3,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* WEBSK Design System - MANDATORY */
+@import '../design-system.css';
+
 /* Variables CSS pour WEBSK */
 :root {
   --websk-blue: #009cde;

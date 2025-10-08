@@ -1,3 +1,6 @@
+// Core Components - MANDATORY
+export { SvgWrapper, InteractiveButton, GridLayout } from './core';
+
 // Layout components
 export { Header } from './layout/Header';
 export { Footer } from './layout/Footer';
