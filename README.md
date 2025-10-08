@@ -1,49 +1,59 @@
 # WEBSK Platform
 
-Plateforme de ressources graphiques premium avec intégration Stripe et PayPal.
+[![CI](https://github.com/SKDesing/websk-platform/workflows/CI/badge.svg)](https://github.com/SKDesing/websk-platform/actions)
 
-## 🚀 Fonctionnalités
+Plateforme moderne développée avec Next.js 14, TypeScript et Tailwind CSS.
 
-- ✅ Interface moderne 
-- ✅ Recherche avec suggestions en temps réel
-- ✅ Grille Masonry responsive
-- ✅ Système d'abonnements (Stripe + PayPal)
-- ✅ Authentification utilisateur
-- ✅ Design system complet avec Tailwind CSS
-- ✅ Icônes Heroicons + PayPal custom
-
-## 🛠️ Technologies
-
-- **Frontend**: Next.js 14, React 18, TypeScript
-- **Styling**: Tailwind CSS
-- **Paiements**: Stripe + PayPal
-- **Icônes**: Heroicons v2
-- **Images**: Next.js Image Optimization
-
-## 📦 Installation
+## 🚀 Démarrage rapide
 
 ```bash
-# Cloner le projet
-git clone https://github.com/SKDesing/websk-platform.git
-cd websk-platform
-
-# Installer les dépendances
 npm install
-
-# Lancer en développement
 npm run dev
 ```
 
-## 🚀 Déploiement
+L'application sera disponible sur [http://localhost:7010](http://localhost:7010)
 
-```bash
-# Build de production
-npm run build
+## 📦 Scripts disponibles
 
-# Démarrer en production
-npm start
+- `npm run dev` - Démarrer en mode développement
+- `npm run build` - Build de production
+- `npm run start` - Démarrer en mode production
+- `npm run lint` - Linter le code
+- `npm test` - Lancer les tests
+- `npm run storybook` - Démarrer Storybook
+
+## 🏗️ Architecture
+
+```
+src/
+├── app/                 # Pages Next.js (App Router)
+├── components/
+│   ├── layout/         # Header, Footer
+│   └── ui/
+│       └── base/       # Composants de base réutilisables
+├── lib/
+│   ├── hooks/          # Hooks personnalisés
+│   ├── utils/          # Utilitaires
+│   └── animations/     # Animations
+└── styles/             # Styles globaux
 ```
 
----
+## 🎨 Design System
 
-**WEBSK** - Agence de développement et Web Marketing
+- **Couleurs** : Palette WEBSK (bleu, orange, vert, violet)
+- **Composants** : Bibliothèque de composants réutilisables
+- **Dark Mode** : Support complet du mode sombre
+- **Responsive** : Mobile-first design
+
+## 🧪 Tests & Qualité
+
+- **ESLint** : Configuration Next.js
+- **Jest** : Tests unitaires
+- **Testing Library** : Tests de composants
+- **CI/CD** : GitHub Actions
+
+## 📚 Documentation
+
+- Storybook pour la documentation des composants
+- Tests automatisés sur chaque PR
+- Architecture modulaire et scalable

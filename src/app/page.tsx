@@ -1,56 +1,12 @@
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { SearchBar } from '@/components/ui/SearchBar';
-import { MasonryGrid } from '@/components/ui/MasonryGrid';
+import { Header, Footer } from '@/components';
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
   SparklesIcon, 
   PhotoIcon, 
   CubeIcon, 
   SwatchIcon,
-  ArrowRightIcon,
-  PlayIcon
+  ArrowRightIcon
 } from '@heroicons/react/24/outline';
-
-// Mock data avec des données plus réalistes
-const mockItems = Array.from({ length: 24 }).map((_, i) => ({
-  id: `item-${i}`,
-  url: `https://picsum.photos/400/${400 + (i % 4) * 100}?random=${i + 100}`,
-  title: [
-    'Logo moderne pour entreprise tech',
-    'Illustration vectorielle abstraite',
-    'Template de présentation business',
-    'Icônes minimalistes pour app mobile',
-    'Bannière publicitaire créative',
-    'Mockup de carte de visite élégante',
-    'Infographie colorée et moderne',
-    'Pattern géométrique sans couture',
-  ][i % 8],
-  type: (['vector', 'photo', 'psd', 'icon'] as const)[Math.floor(Math.random() * 4)],
-  likes: Math.floor(Math.random() * 2000) + 100,
-  downloads: Math.floor(Math.random() * 10000) + 500,
-  views: Math.floor(Math.random() * 50000) + 1000,
-  isPremium: Math.random() > 0.6,
-  user: {
-    name: [
-      'Marie Dubois', 'Alex Martin', 'Sophie Laurent', 'Thomas Bernard',
-      'Emma Rousseau', 'Lucas Moreau', 'Chloé Petit', 'Hugo Durand'
-    ][i % 8],
-    avatar: `https://i.pravatar.cc/100?img=${(i % 20) + 1}`,
-    isPro: Math.random() > 0.7,
-  },
-  tags: [
-    ['business', 'logo', 'corporate'],
-    ['abstract', 'colorful', 'modern'],
-    ['presentation', 'template', 'slides'],
-    ['icons', 'mobile', 'ui'],
-    ['banner', 'advertising', 'creative'],
-    ['mockup', 'business-card', 'branding'],
-    ['infographic', 'data', 'chart'],
-    ['pattern', 'geometric', 'seamless'],
-  ][i % 8],
-}));
 
 const categories = [
   {
@@ -87,29 +43,7 @@ const categories = [
   },
 ];
 
-const collections = [
-  {
-    title: 'Noël 2024',
-    description: 'Designs festifs pour les fêtes',
-    image: 'https://picsum.photos/400/300?random=christmas',
-    count: '2,500+ assets',
-    href: '/collections/christmas-2024'
-  },
-  {
-    title: 'Business & Corporate',
-    description: 'Ressources professionnelles',
-    image: 'https://picsum.photos/400/300?random=business',
-    count: '5,000+ assets',
-    href: '/collections/business'
-  },
-  {
-    title: 'Tendances 2024',
-    description: 'Les designs les plus populaires',
-    image: 'https://picsum.photos/400/300?random=trends',
-    count: '1,200+ assets',
-    href: '/collections/trends-2024'
-  },
-];
+
 
 export default function Home() {
   return (
@@ -131,7 +65,16 @@ export default function Home() {
             
             {/* Search bar */}
             <div className="max-w-2xl mx-auto mb-8">
-              <SearchBar />
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Rechercher des vecteurs, photos, icônes..."
+                  className="w-full px-6 py-4 text-lg border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-websk-blue focus:border-transparent shadow-lg"
+                />
+                <button className="absolute right-2 top-2 bg-websk-blue text-white px-6 py-2 rounded-full hover:bg-websk-blue-dark transition-colors">
+                  Rechercher
+                </button>
+              </div>
             </div>
 
             {/* Quick stats */}
@@ -195,80 +138,47 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured Collections */}
-        <section className="py-16 bg-gray-50">
-          <div className="container">
-            <div className="flex items-center justify-between mb-12">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                  Collections en vedette
-                </h2>
-                <p className="text-gray-600">
-                  Découvrez nos sélections thématiques
-                </p>
-              </div>
-              <Link
-                href="/collections"
-                className="btn btn-outline hidden sm:inline-flex"
-              >
-                Voir toutes les collections
-                <ArrowRightIcon className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {collections.map((collection, index) => (
-                <Link
-                  key={index}
-                  href={collection.href}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300"
-                >
-                  <div className="relative h-48 overflow-hidden">
-                    <Image
-                      src={collection.image}
-                      alt={collection.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <p className="text-sm opacity-90">{collection.count}</p>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-websk-blue transition-colors">
-                      {collection.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm">
-                      {collection.description}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Trending Assets */}
         <section className="py-16 bg-white">
           <div className="container">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                Tendances du moment
+                Nos Réalisations
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
-                Les ressources les plus populaires de la semaine, sélectionnées par notre communauté
+                Découvrez quelques-uns de nos projets récents
               </p>
             </div>
 
-            <MasonryGrid items={mockItems} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-websk-blue rounded-lg mb-4"></div>
+                <h3 className="font-semibold text-gray-900 mb-2">E-commerce Platform</h3>
+                <p className="text-gray-600 text-sm mb-4">Plateforme complète avec paiements intégrés</p>
+                <span className="text-websk-blue font-medium text-sm">React • Next.js</span>
+              </div>
+              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-websk-green rounded-lg mb-4"></div>
+                <h3 className="font-semibold text-gray-900 mb-2">Mobile App</h3>
+                <p className="text-gray-600 text-sm mb-4">Application mobile cross-platform</p>
+                <span className="text-websk-green font-medium text-sm">React Native</span>
+              </div>
+              <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-websk-orange rounded-lg mb-4"></div>
+                <h3 className="font-semibold text-gray-900 mb-2">Marketing Campaign</h3>
+                <p className="text-gray-600 text-sm mb-4">Stratégie digitale complète</p>
+                <span className="text-websk-orange font-medium text-sm">SEO • Social Media</span>
+              </div>
+            </div>
 
             <div className="text-center mt-12">
               <Link
-                href="/search"
+                href="/services"
                 className="btn btn-primary text-lg px-8 py-3"
               >
-                Découvrir plus de contenus
+                Voir nos services
                 <ArrowRightIcon className="h-5 w-5 ml-2" />
               </Link>
             </div>

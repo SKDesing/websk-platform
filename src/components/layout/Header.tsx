@@ -2,17 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { 
-  MagnifyingGlassIcon, 
   Bars3Icon, 
   XMarkIcon,
-  UserIcon,
-  ShoppingCartIcon,
-  HeartIcon,
-  BellIcon
+  UserIcon
 } from '@heroicons/react/24/outline';
-import { SearchBar } from '../ui/SearchBar';
+import { ThemeToggle } from '@/components/ui/base';
 
 export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -52,7 +47,13 @@ export const Header = () => {
 
           {/* Search bar - Desktop */}
           <div className="hidden md:block flex-1 max-w-2xl mx-8">
-            <SearchBar />
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Rechercher..."
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-websk-blue focus:border-transparent"
+              />
+            </div>
           </div>
 
           {/* Right section */}
@@ -65,23 +66,7 @@ export const Header = () => {
 
             {/* User actions */}
             <div className="flex items-center gap-2">
-              {/* Notifications */}
-              <button className="p-2 text-gray-500 hover:text-websk-blue transition-colors">
-                <BellIcon className="h-5 w-5" />
-              </button>
-
-              {/* Favorites */}
-              <button className="p-2 text-gray-500 hover:text-websk-blue transition-colors">
-                <HeartIcon className="h-5 w-5" />
-              </button>
-
-              {/* Cart */}
-              <button className="p-2 text-gray-500 hover:text-websk-blue transition-colors relative">
-                <ShoppingCartIcon className="h-5 w-5" />
-                <span className="absolute -top-1 -right-1 bg-websk-orange text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-                  2
-                </span>
-              </button>
+              <ThemeToggle />
 
               {/* User menu */}
               <div className="relative">
@@ -145,7 +130,13 @@ export const Header = () => {
 
         {/* Search bar - Mobile */}
         <div className="md:hidden pb-4">
-          <SearchBar />
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Rechercher..."
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-websk-blue focus:border-transparent"
+            />
+          </div>
         </div>
       </div>
 
